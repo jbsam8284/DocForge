@@ -1,4 +1,4 @@
-/* DocForge: numbers, rupees in words (Indian style), dates. No page code, so it can be tested with Node. */
+/* JB Docs: numbers, rupees in words (Indian style), dates. No page code, so it can be tested with Node. */
 (function (root) {
   'use strict';
 

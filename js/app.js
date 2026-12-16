@@ -1,4 +1,4 @@
-/* DocForge app: screens, saving, printing. The engine is docs.js, spreadsheets sheet.js, words and dates words.js, templates templates.js. */
+/* JB Docs app: screens, saving, printing. The engine is docs.js, spreadsheets sheet.js, words and dates words.js, templates templates.js. */
 (function () {
   'use strict';
 
@@ -170,13 +170,13 @@
   }
   function renderHome() {
     current.d = null; setDocStyles(null);
-    document.title = 'DocForge';
+    document.title = 'JB Docs';
     var list = items.slice().sort(function (a, b) { return a.updated < b.updated ? 1 : -1; }), html = [];
     html.push('<section class="hero"><h1>A hundred certificates, receipts or invoices in one go.</h1>' +
       '<p>Fill a template from your spreadsheet: one row, one document. Check each one, then print them all or save them as a PDF. Totals and amounts in words (lakh, crore) are worked out for you.</p>' +
       '<div class="hero-actions"><button type="button" class="primary" data-act="new" data-t="blank">Start from my spreadsheet</button>' +
       '<button type="button" class="secondary" data-act="import">Open a project file</button></div></section>');
-    html.push('<section class="install-banner" id="install-banner" hidden><div><strong>Install DocForge</strong><p>Add it to your home screen. It works without internet.</p></div><button type="button" class="primary" id="install-main">Install app</button></section>');
+    html.push('<section class="install-banner" id="install-banner" hidden><div><strong>Install JB Docs</strong><p>Add it to your home screen. It works without internet.</p></div><button type="button" class="primary" id="install-main">Install app</button></section>');
     if (list.length) {
       html.push('<h2 class="section-title">Your projects</h2><ul class="decision-list">');
       list.forEach(function (d) {
@@ -190,20 +190,20 @@
     D.TEMPLATES.forEach(function (t) {
       html.push('<li><button type="button" class="template" data-act="new" data-t="' + t.id + '"><span class="t-mark" aria-hidden="true">' + esc(t.mark) + '</span><strong>' + esc(t.title) + '</strong><span class="muted small">' + esc(t.blurb) + '</span></button></li>');
     });
-    html.push('</ul><p class="footnote">Your spreadsheets and pictures stay on this device. Nothing is sent anywhere. The templates come with invented sample data (Sample Institute, Sample Traders) and every sample page is marked SAMPLE. <a href="#/about">How DocForge works</a></p>');
+    html.push('</ul><p class="footnote">Your spreadsheets and pictures stay on this device. Nothing is sent anywhere. The templates come with invented sample data (Sample Institute, Sample Traders) and every sample page is marked SAMPLE. <a href="#/about">How JB Docs works</a></p>');
     main.innerHTML = html.join('');
     refreshInstall();
   }
   function renderAbout() {
     current.d = null; setDocStyles(null);
-    document.title = 'How it works · DocForge';
-    main.innerHTML = '<article class="prose"><p><a href="#/" class="back">← All projects</a></p><h1>How DocForge works</h1>' +
-      '<h2>One row, one document</h2><p>DocForge reads a spreadsheet (CSV from any spreadsheet program, an Excel .xlsx file, or rows pasted from Excel or Google Sheets). The first row holds the column names. Each row after that becomes one certificate, receipt or letter. For invoices, all rows that share an invoice number become one invoice, one row for each item.</p>' +
-      '<h2>Fields</h2><p>Each template needs a few facts, such as a name or a date. On the Fields step you choose which column holds each one. DocForge guesses from the column names. A fact that is the same for everyone, such as the name of a seminar, can be typed once instead. Certificate, receipt and reference numbers can be made automatically from a prefix and a starting number.</p>' +
+    document.title = 'How it works · JB Docs';
+    main.innerHTML = '<article class="prose"><p><a href="#/" class="back">← All projects</a></p><h1>How JB Docs works</h1>' +
+      '<h2>One row, one document</h2><p>JB Docs reads a spreadsheet (CSV from any spreadsheet program, an Excel .xlsx file, or rows pasted from Excel or Google Sheets). The first row holds the column names. Each row after that becomes one certificate, receipt or letter. For invoices, all rows that share an invoice number become one invoice, one row for each item.</p>' +
+      '<h2>Fields</h2><p>Each template needs a few facts, such as a name or a date. On the Fields step you choose which column holds each one. JB Docs guesses from the column names. A fact that is the same for everyone, such as the name of a seminar, can be typed once instead. Certificate, receipt and reference numbers can be made automatically from a prefix and a starting number.</p>' +
       '<h2>Filling in the text</h2><p>In the wording, a field or column name in double curly brackets, like {{name}} or {{Register No}}, is replaced by its value for each row. Capitals and spaces do not matter. Text in double square brackets, like [[ of {{inst}}]], is left out when a field inside it is empty, so sentences still read well when a column is blank. Two stars make text bold: **like this**. A blank line starts a new paragraph. Extra fields: {{institution}}, {{place}}, {{today}}, and for receipts and invoices {{total}} and {{total_words}}; for experience certificates {{service}}, the length of service.</p>' +
       '<h2>Dates</h2><p>Dates can be typed as 2026-11-14, 14/11/2026, 14-11-26, 14 Nov 2026 or come from Excel as dates. Dates with slashes are read day first, as in India. Choose how they are printed on the Design step. Anything that is not a date is printed as typed.</p>' +
       '<h2>Amounts and words</h2><p>Amounts are shown in Indian style (1,23,456.00) and in words with lakh and crore, for example “Rupees One Lakh Twenty-Three Thousand Four Hundred Fifty-Six and Fifty Paise Only”.</p>' +
-      '<h2>GST invoices</h2><p>For each item, the taxable value is quantity × rate (or, if rates include GST, quantity × rate ÷ (1 + GST rate)), rounded to the paisa. Tax is worked out on the total taxable value at each GST rate. When the buyer’s state (from the Place of supply column, or else the first two digits of the buyer’s GSTIN) is your own state, half the GST is CGST and half SGST; otherwise it is IGST. You can also choose one or the other. The total can be rounded to whole rupees, with the round-off shown. DocForge does not check GST rates, HSN or SAC codes, or GSTINs against the GST records; check the rules that apply to you with your accountant.</p>' +
+      '<h2>GST invoices</h2><p>For each item, the taxable value is quantity × rate (or, if rates include GST, quantity × rate ÷ (1 + GST rate)), rounded to the paisa. Tax is worked out on the total taxable value at each GST rate. When the buyer’s state (from the Place of supply column, or else the first two digits of the buyer’s GSTIN) is your own state, half the GST is CGST and half SGST; otherwise it is IGST. You can also choose one or the other. The total can be rounded to whole rupees, with the round-off shown. JB Docs does not check GST rates, HSN or SAC codes, or GSTINs against the GST records; check the rules that apply to you with your accountant.</p>' +
       '<h2>Printing</h2><p>Print sends every page to your browser’s print window, one document a page on A4. Choose “Save as PDF” there to make one PDF of them all. Set margins to None and turn on background graphics. The download is a single web page with every document, which prints the same way on any computer.</p>' +
       '<h2>Your data</h2><p>Projects are kept in this browser’s storage on this device. Save a project as a file to keep a copy or move it to another device. Logos and signature pictures are shrunk before they are kept.</p>' +
       '<p class="muted">The sample institutions, people and GST numbers are invented. Certificates, receipts and invoices you make are your own documents: read them before you sign or send them.</p></article>';
@@ -227,7 +227,7 @@
   }
   function renderItem(d, step) {
     current.d = d; current.step = step;
-    document.title = d.title + ' · DocForge';
+    document.title = d.title + ' · JB Docs';
     setDocStyles(d);
     main.innerHTML = itemHeader(d, step) + '<div id="step" class="step"></div>' + stepNav(d, step);
     renderStep();
@@ -275,7 +275,7 @@
   // ----- Step 2: Fields -----
   STEP_FN.fields = function (d) {
     var cols = d.data.cols, first = E.docList(d)[0], fs = E.fieldsOf(d), used = {}, html = [];
-    html.push('<p class="muted">Choose the column that holds each detail. DocForge has guessed from the column names. A detail that is the same on every ' + kindWord(d, 1) + ' can be typed once.</p>');
+    html.push('<p class="muted">Choose the column that holds each detail. JB Docs has guessed from the column names. A detail that is the same on every ' + kindWord(d, 1) + ' can be typed once.</p>');
     html.push('<div class="card"><ul class="field-list">');
     fs.forEach(function (f) {
       var m = d.map[f.k] || {};
@@ -426,7 +426,7 @@
     html += '<div class="card"><h2>In the print window</h2><ol class="tips"><li>For a PDF, choose <strong>Save as PDF</strong> as the printer (on iPhone, tap Share, then Save to Files).</li>' +
       '<li>Paper size <strong>A4</strong>' + (ps.land ? ', layout <strong>Landscape</strong>' : '') + '.</li><li>Margins <strong>None</strong> and scale <strong>100%</strong> (or Default).</li>' +
       '<li>Turn on <strong>Background graphics</strong>, so borders, colours and the logo print.</li><li>Turn off <strong>Headers and footers</strong> if your browser shows them.</li></ol></div>';
-    html += '<div class="card"><h2>Keep a copy</h2><p class="small muted">Save the project, with its data, wording and pictures, as a file. Open it later on any device with DocForge.</p><div class="btn-row"><button type="button" class="secondary" data-act="export">Save project as a file</button><button type="button" class="secondary" data-act="csv">Download the data (CSV)</button></div></div>';
+    html += '<div class="card"><h2>Keep a copy</h2><p class="small muted">Save the project, with its data, wording and pictures, as a file. Open it later on any device with JB Docs.</p><div class="btn-row"><button type="button" class="secondary" data-act="export">Save project as a file</button><button type="button" class="secondary" data-act="csv">Download the data (CSV)</button></div></div>';
     return html;
   };
 
@@ -461,7 +461,7 @@
     return t.value;
   }
   function afterChange(d, path, final) {
-    if (path === 'title') { document.title = d.title + ' · DocForge'; return; }
+    if (path === 'title') { document.title = d.title + ' · JB Docs'; return; }
     if (current.step === 'design') {
       if (/^look\.(issue|layout)$/.test(path) || (path === 'look.issue')) { renderStep(); return; }
       setDocStyles(d); refreshDesignPreview(d); return;
@@ -607,7 +607,7 @@
     var file = e.target.files && e.target.files[0];
     e.target.value = '';
     if (!file) return;
-    if (file.size > 12e6) { toast('That file is too large to be a DocForge project.'); return; }
+    if (file.size > 12e6) { toast('That file is too large to be a JB Docs project.'); return; }
     var reader = new FileReader();
     reader.onload = function () {
       try {
@@ -617,7 +617,7 @@
         if (!d) throw new Error('bad');
         if (find(d.id)) d.id = uid();
         items.push(d); save(); toast('Opened “' + d.title + '”.'); go('#/p/' + d.id + '/data');
-      } catch (err) { toast('That file is not a DocForge project.'); }
+      } catch (err) { toast('That file is not a JB Docs project.'); }
     };
     reader.readAsText(file);
   });

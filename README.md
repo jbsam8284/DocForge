@@ -1,11 +1,11 @@
-# DocForge
+# JB Docs
 
-Every college office knows the week before a seminar ends: a hundred certificates to fill in by hand, then fee receipts, then a few experience certificates for staff who are leaving. DocForge makes them all in one go from a spreadsheet: one row, one document. Pick a template, open your spreadsheet, check each page on screen, then print them all or save them as one PDF. Totals, GST and amounts in words (in lakh and crore) are worked out for you. It runs entirely in the browser: no server, no database, no sign-in. Spreadsheets, logos and signatures stay on the device (browser storage) and can be saved to and opened from a file.
+Every college office knows the week before a seminar ends: a hundred certificates to fill in by hand, then fee receipts, then a few experience certificates for staff who are leaving. JB Docs makes them all in one go from a spreadsheet: one row, one document. Pick a template, open your spreadsheet, check each page on screen, then print them all or save them as one PDF. Totals, GST and amounts in words (in lakh and crore) are worked out for you. It runs entirely in the browser: no server, no database, no sign-in. Spreadsheets, logos and signatures stay on the device (browser storage) and can be saved to and opened from a file.
 
 ## What it does
 
 - Data: open a CSV file from any spreadsheet program or an Excel .xlsx file (the first sheet; dates in Excel are read as dates), or paste rows copied from Excel or Google Sheets. The first row holds the column names. Rows and columns can be edited, added, renamed and removed in the app. A spreadsheet with the right columns can be downloaded to fill in. Up to 5,000 rows and 40 columns.
-- Fields: each template asks for a few details, such as a name or a date. DocForge matches them to the columns by name, and the user can change the match. A detail that is the same for everyone (a seminar's name, an academic year) can be typed once. Certificate, receipt and reference numbers can be made automatically from a prefix and a starting number.
+- Fields: each template asks for a few details, such as a name or a date. JB Docs matches them to the columns by name, and the user can change the match. A detail that is the same for everyone (a seminar's name, an academic year) can be typed once. Certificate, receipt and reference numbers can be made automatically from a prefix and a starting number.
 - Wording: every line of text can be changed. A field or column name in double curly brackets, like {{name}}, is filled in from each row; text in double square brackets is left out when a field in it is empty; two stars make text bold.
 - Design: institution or business name, address, logo, up to three people who sign (with optional signature pictures), colour, border, lettering, A4 landscape or portrait, date style, seal, and a SAMPLE mark for trying out. A live preview sits beside the form (above it on a phone).
 - Preview: every document, one at a time, with search, and a list of checks before printing: missing names or dates, dates that cannot be read, repeated numbers, unknown fields in the wording, wrong-length GSTINs, unusual GST rates, amounts that are not numbers.
@@ -22,7 +22,7 @@ Every college office knows the week before a seminar ends: a hundred certificate
 
 All the sample institutions, businesses, people and GST numbers are invented (Sample Institute of Science and Technology, Sample Traders, GSTINs written as 32XXXXXXXXXX1ZX). Every sample page is marked SAMPLE until the user turns the mark off.
 
-GST rules and rates change, and they differ for some goods, services and businesses. DocForge does not check GST rates, HSN or SAC codes, or GSTINs against the GST records. Check the invoice rules that apply to your business with your accountant before you use these invoices.
+GST rules and rates change, and they differ for some goods, services and businesses. JB Docs does not check GST rates, HSN or SAC codes, or GSTINs against the GST records. Check the invoice rules that apply to your business with your accountant before you use these invoices.
 
 ## Files
 
@@ -47,4 +47,4 @@ GST rules and rates change, and they differ for some goods, services and busines
 - GST invoices: rows that share an invoice number make one invoice; the first row's date and buyer are used. Each line's taxable value is quantity × rate, or with "rates include GST", quantity × rate ÷ (1 + GST rate ÷ 100), rounded to the paisa. Tax is worked out on the total taxable value at each rate, rounded to the paisa. When the place of supply (from its column, or else the first two digits of the buyer's GSTIN, or else your own state) is your state, half the GST is CGST and half SGST; otherwise it is IGST. The total can be rounded to whole rupees, with the round-off shown on the invoice.
 - Pages: A4 at 210 × 297 mm (297 × 210 mm landscape), with no browser margins; the borders are inside the page. Logos and signatures are shrunk to at most 500 pixels before they are kept, and are stored once in the page's styles rather than once a page, so a file of hundreds of certificates stays small.
 
-DocForge fills in what it is given. Read the documents before you sign, stamp or send them.
+JB Docs fills in what it is given. Read the documents before you sign, stamp or send them.

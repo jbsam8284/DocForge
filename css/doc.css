@@ -1,4 +1,4 @@
-/* DocForge documents: the printed pages. Used for the preview in the app, for printing, and inside the downloaded file.
+/* JB Docs documents: the printed pages. Used for the preview in the app, for printing, and inside the downloaded file.
    Sizes are in millimetres for A4 paper. Colours do not change with the app's dark theme: paper is always white. */
 .pg {
   --ac: #1d3a6e; --ac-soft: #e8edf6; --ink: #1d1d1f; --ink-2: #55575c; --rule: #c9ccd2;

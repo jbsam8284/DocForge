@@ -1,4 +1,4 @@
-/* DocForge: reading spreadsheets. CSV and pasted rows, and Excel .xlsx files read in the browser
+/* JB Docs: reading spreadsheets. CSV and pasted rows, and Excel .xlsx files read in the browser
    (the .xlsx file is a zip; it is opened with the browser's own DecompressionStream). No page code, so it can be tested with Node. */
 (function (root) {
   'use strict';

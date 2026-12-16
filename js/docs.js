@@ -1,4 +1,4 @@
-/* DocForge engine: fills the templates from the rows of a spreadsheet and builds each page as HTML.
+/* JB Docs engine: fills the templates from the rows of a spreadsheet and builds each page as HTML.
    No page code (only strings), so it can be tested with Node. Uses DFWords and DFData. */
 (function (root) {
   'use strict';
@@ -358,9 +358,9 @@
   // One HTML file with every page, ready to print.
   function fullHtml(d, docs, css) {
     var pages = docs.map(function (doc) { return render(d, doc, {}); }).join('\n');
-    return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(d.title) + ' · DocForge</title>' +
+    return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(d.title) + ' · JB Docs</title>' +
       '<style>' + css + '\n' + assetCss(d) + '\n' + pageRule(d) + '</style></head><body class="df-file">' +
-      '<div class="file-note">' + esc(docs.length + (docs.length === 1 ? ' document' : ' documents')) + ' from DocForge. To print or save as PDF, press Ctrl+P (⌘P on a Mac), choose A4, ' + (pageSize(d).land ? 'landscape, ' : '') + 'margins None, and turn on background graphics.</div>' +
+      '<div class="file-note">' + esc(docs.length + (docs.length === 1 ? ' document' : ' documents')) + ' from JB Docs. To print or save as PDF, press Ctrl+P (⌘P on a Mac), choose A4, ' + (pageSize(d).land ? 'landscape, ' : '') + 'margins None, and turn on background graphics.</div>' +
       '<div class="pages">' + pages + '</div></body></html>';
   }
 

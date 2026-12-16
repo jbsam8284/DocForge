@@ -1,4 +1,4 @@
-/* DocForge: the ready-made templates, their fields and their sample data.
+/* JB Docs: the ready-made templates, their fields and their sample data.
    All names, institutions, numbers and GST numbers in the samples are invented placeholders. */
 (function (root) {
   'use strict';
