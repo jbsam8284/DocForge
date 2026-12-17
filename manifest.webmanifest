@@ -2,7 +2,7 @@
   "name": "JB Docs",
   "short_name": "JB Docs",
   "description": "Certificates, fee receipts, GST invoices and letters in bulk from a spreadsheet, in your browser.",
-  "id": "./",
+  "id": "/DocForge/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
